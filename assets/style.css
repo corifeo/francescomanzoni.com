@@ -138,7 +138,7 @@ h2.label { margin: 0; font-size: 17px; font-weight: 600; }
 /* Home sections fade up as they scroll in. Browsers without scroll timelines show them as they are. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .timeline, .latest, .cols > section, .contact {
+    .timeline, .latest, .cols > section, .about-work, .contact {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
@@ -175,13 +175,18 @@ h2.label { margin: 0; font-size: 17px; font-weight: 600; }
 .cols > section:last-child { flex: 1 1 340px; }
 .cols h2.label { margin-bottom: 20px; }
 
-.work { list-style: none; margin: 0; padding: 0; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
-.work li { padding: 14px 28px 14px 0; border-top: 1px solid var(--ink); transition: background-color var(--ease), color var(--ease), padding var(--ease); }
-.work li:last-child { border-bottom: 1px solid var(--ink); }
-@media (hover: hover) {
-  .work li:hover { background: var(--ink); color: var(--paper); padding: 14px; }
-  .work li:hover::selection { background: var(--paper); color: var(--ink); }
+/* Topic rows (home and about). Each links to its topic page. */
+.topics { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--ink); font-size: clamp(20px, 2.2vw, 25px); line-height: 1.3; font-weight: 500; letter-spacing: -0.01em; }
+.topic-row {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 14px 28px 14px 0; border-top: 1px solid var(--ink); text-decoration: none;
+  transition: background-color var(--ease), color var(--ease), padding var(--ease);
 }
+.topic-row .tag { font-size: 17px; font-weight: 400; letter-spacing: 0; color: var(--soft); transition: color var(--ease); }
+.topic-row:hover, .topic-row:focus-visible { background: var(--ink); color: var(--paper); padding: 14px; }
+.topic-row:hover .tag, .topic-row:focus-visible .tag { color: var(--soft-on-ink); }
+.cols .cols-head { margin-bottom: 20px; font-size: 17px; }
+.cols .cols-head h2.label { margin-bottom: 0; }
 
 .projects { display: flex; flex-direction: column; gap: 28px; }
 .proj { display: block; padding: 14px; margin: -14px; text-decoration: none; transition: background-color var(--ease), color var(--ease); }
@@ -189,6 +194,48 @@ h2.label { margin: 0; font-size: 17px; font-weight: 600; }
 .proj p { margin: 6px 0 0; color: var(--soft); transition: color var(--ease); }
 .proj:hover, .proj:focus-visible { background: var(--ink); color: var(--paper); }
 .proj:hover p, .proj:focus-visible p { color: var(--soft-on-ink); }
+
+/* Project rows, same shape as post rows */
+.proj-list { list-style: none; margin: 0 0 40px; padding: 0; border-bottom: 1px solid var(--ink); }
+.proj-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 40px;
+  padding: 22px 32px 22px 0; border-top: 1px solid var(--ink); text-decoration: none;
+  transition: background-color var(--ease), color var(--ease), padding var(--ease);
+}
+.proj-row .name { flex: 0 0 220px; font-size: clamp(24px, 3vw, 34px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.15; }
+.proj-row .desc { flex: 1 1 420px; min-width: 0; font-size: clamp(18px, 1.9vw, 21px); color: var(--soft); transition: color var(--ease); }
+.proj-row:hover, .proj-row:focus-visible { background: var(--ink); color: var(--paper); padding: 22px 16px; }
+.proj-row:hover .desc, .proj-row:focus-visible .desc { color: var(--soft-on-ink); }
+
+/* Hashtag bar: writing, projects, topic and about pages */
+.tagbar { display: flex; flex-wrap: wrap; gap: 10px 24px; list-style: none; margin: 0 0 40px; padding: 0; font-size: 17px; }
+.tagbar.large { margin: 0; gap: 12px 32px; font-size: clamp(20px, 2.2vw, 25px); font-weight: 500; letter-spacing: -0.01em; }
+.writing h1.page.tight { margin-bottom: 28px; }
+
+/* Hashtags inside a list row. Plain text, because the whole row is already a link. */
+.row-tags { display: block; margin-top: 8px; font-size: 16px; font-weight: 400; letter-spacing: 0; color: var(--soft); transition: color var(--ease); }
+.post-row:hover .row-tags, .post-row:focus-visible .row-tags,
+.proj-row:hover .row-tags, .proj-row:focus-visible .row-tags { color: var(--soft-on-ink); }
+
+/* Topic page */
+.topic .meta { margin-bottom: 12px; }
+.topic-name { margin: 0 0 clamp(20px, 3vw, 32px); font-size: clamp(34px, 8vw, 96px); font-weight: 700; line-height: 0.95; letter-spacing: -0.045em; overflow-wrap: anywhere; }
+.topic .lede { margin-bottom: clamp(48px, 7vw, 72px); }
+.topic-group { margin-bottom: clamp(48px, 7vw, 72px); }
+.topic-group:last-child { margin-bottom: 0; }
+.topic .note { margin-bottom: clamp(48px, 7vw, 72px); }
+.topic-group .row-head { margin-bottom: 20px; font-size: 17px; }
+.topic-group > h2.label { margin-bottom: 16px; }
+.topic-group .posts, .topic-group .proj-list, .topic-group .tagbar { margin-bottom: 0; }
+
+/* About: text beside the topic rows */
+.about-grid { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px 72px; margin-bottom: clamp(56px, 9vw, 88px); }
+.about-text { flex: 1 1 520px; min-width: 0; max-width: 760px; }
+.about-text.prose { font-size: clamp(20px, 2vw, 23px); line-height: 1.5; }
+.about-text.prose > p:first-child { font-size: inherit; line-height: inherit; }
+.about-text p:last-child { margin-bottom: 0; }
+.about-work { flex: 1 1 420px; min-width: 0; }
+.about-work h2.label { margin-bottom: 20px; }
 
 .contact .label { margin: 0 0 8px; }
 .contact .links { display: flex; flex-wrap: wrap; gap: 8px 48px; }
@@ -221,4 +268,4 @@ footer.site p { margin: 72px 0 0; font-size: 14px; color: var(--soft); }
 
 /* Line breaks */
 article.post h1, .subtitle, .prose h2, .prose h3, .post-row .title, .cap { text-wrap: balance; }
-.lede, .proj p, .prose p, .post-row .desc { text-wrap: pretty; }
+.lede, .proj p, .prose p, .post-row .desc, .proj-row .desc { text-wrap: pretty; }

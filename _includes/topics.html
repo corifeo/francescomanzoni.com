@@ -1,0 +1,5 @@
+<ul class="topics">
+  {% for t in site.data.topics %}
+  <li><a class="topic-row" href="/topics/{{ t.slug }}/"><span>{{ t.line }}</span><span class="tag">#{{ t.tag }}</span></a></li>
+  {% endfor %}
+</ul>

@@ -1,0 +1,5 @@
+<ul class="tagbar" aria-label="Topics">
+  {% for t in site.data.topics %}{% assign n = 0 %}{% unless include.kind == "projects" %}{% for p in site.posts %}{% if p.tags contains t.slug %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endunless %}{% unless include.kind == "posts" %}{% for p in site.data.projects %}{% if p.topics contains t.slug %}{% assign n = n | plus: 1 %}{% endif %}{% endfor %}{% endunless %}{% unless include.kind %}{% assign n = 1 %}{% endunless %}
+  {% if n > 0 and t.slug != include.skip %}<li><a class="ul" href="/topics/{{ t.slug }}/">#{{ t.tag }}</a></li>{% endif %}
+  {% endfor %}
+</ul>

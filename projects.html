@@ -1,0 +1,17 @@
+---
+layout: default
+title: Projects
+description: Tools built by Francesco Manzoni, most of them for working with public vulnerability data.
+nav: projects
+permalink: /projects/
+---
+<div class="writing">
+  <h1 class="page tight">Projects</h1>
+  {% include tagbar.html kind="projects" %}
+  <ul class="proj-list">
+    {% for p in site.data.projects %}
+    <li><a class="proj-row" href="{{ p.url }}"><span class="name">{{ p.name }}</span><span class="desc">{{ p.desc }}{% if p.topics.size > 0 %}<span class="row-tags">{% for s in p.topics %}{% assign t = site.data.topics | where: "slug", s | first %}#{{ t.tag }} {% endfor %}</span>{% endif %}</span></a></li>
+    {% endfor %}
+  </ul>
+  <p class="note">The code for all of these is on <a class="ul always" href="https://github.com/corifeo" rel="me">GitHub</a>.</p>
+</div>

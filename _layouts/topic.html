@@ -1,0 +1,49 @@
+---
+layout: default
+---
+{% assign topic = site.data.topics | where: "slug", page.topic | first %}
+{% assign np = 0 %}{% for post in site.posts %}{% if post.tags contains page.topic %}{% assign np = np | plus: 1 %}{% endif %}{% endfor %}
+{% assign nj = 0 %}{% for p in site.data.projects %}{% if p.topics contains page.topic %}{% assign nj = nj | plus: 1 %}{% endif %}{% endfor %}
+<div class="writing topic">
+  <p class="meta">Topic</p>
+  <h1 class="topic-name">#{{ topic.tag }}</h1>
+  <p class="lede">{{ topic.line }}</p>
+
+  {% if np > 0 %}
+  <section class="topic-group">
+    <div class="row-head">
+      <h2 class="label">Writing</h2>
+      <a class="ul always" href="/writing/">All writing</a>
+    </div>
+    <ul class="posts">
+      {% for post in site.posts %}{% if post.tags contains page.topic %}
+      <li><a class="post-row" href="{{ post.url }}">
+        <span class="date">{{ post.date | date: "%-d %b %Y" }}</span>
+        <span class="title">{{ post.title }}{% if post.description %}<span class="desc">{{ post.description }}</span>{% endif %}</span>
+      </a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if nj > 0 %}
+  <section class="topic-group">
+    <div class="row-head">
+      <h2 class="label">Projects</h2>
+      <a class="ul always" href="/projects/">All projects</a>
+    </div>
+    <ul class="proj-list">
+      {% for p in site.data.projects %}{% if p.topics contains page.topic %}
+      <li><a class="proj-row" href="{{ p.url }}"><span class="name">{{ p.name }}</span><span class="desc">{{ p.desc }}</span></a></li>
+      {% endif %}{% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% assign total = np | plus: nj %}{% if total == 0 %}<p class="note">Nothing here yet.</p>{% endif %}
+
+  <section class="topic-group">
+    <h2 class="label">Other topics</h2>
+    {% include tagbar.html skip=page.topic %}
+  </section>
+</div>

@@ -8,25 +8,6 @@ layout: default
 
 <p class="lede">I’ve spent nearly twenty years breaking things so they can be built back stronger, looking after critical infrastructure in banking, financial services and utilities. Today I lead product security, application security and offensive security teams. I still write code and tinker, because the best way to understand a system is to take it apart.</p>
 
-<section class="timeline">
-  <div class="row-head">
-    <h2 class="label">Same four events. Different risk.</h2>
-    <a class="ul always" href="https://github.com/corifeo/VulnState">From vulnstate</a>
-  </div>
-  <div class="track" aria-hidden="true">
-    <div class="axis"></div>
-    <div class="ev rep"><span class="dot"></span><span>reported</span></div>
-    <div class="ev fix"><span class="dot"></span><span>fixed</span></div>
-    <div class="ev dis"><span class="dot"></span><span>disclosed</span></div>
-    <div class="ev exp"><span class="sq"></span><span>exploited</span></div>
-  </div>
-  <div class="caps">
-    <p class="cap c1">Fixed before anyone exploited it.</p>
-    <p class="cap c2">Exploited before anyone knew. A zero-day.</p>
-    <p class="cap c3">Disclosed, exploited, then fixed.</p>
-  </div>
-</section>
-
 {% if site.posts.size > 0 %}
 <section class="latest">
   <div class="row-head">
@@ -47,22 +28,17 @@ layout: default
 <div class="cols">
   <section>
     <h2 class="label">What I work on</h2>
-    <ul class="work">
-      <li>Security built into how software is designed, built and shipped</li>
-      <li>Threat modelling teams can run themselves</li>
-      <li>Red teaming that turns findings into fixes</li>
-      <li>Securing AI and LLM systems</li>
-      <li>Security risk in plain terms for boards</li>
-      <li>Hiring and mentoring security engineers</li>
-    </ul>
+    {% include topics.html %}
   </section>
   <section>
-    <h2 class="label">Things I’ve built</h2>
+    <div class="row-head cols-head">
+      <h2 class="label">Things I’ve built</h2>
+      <a class="ul always" href="/projects/">All projects</a>
+    </div>
     <div class="projects">
-      <a class="proj" href="https://github.com/corifeo/VulnFlow"><span class="name">vulnflow</span><p>Pipelines for public vulnerability data: NVD, KEV, EPSS, CWE, CAPEC and Patch Tuesday in one dataset. Add your own transforms, then load it to Parquet or a warehouse.</p></a>
-      <a class="proj" href="https://github.com/corifeo/VulnTriage"><span class="name">vulntriage</span><p>An SSVC triage dashboard for vulnerability specialists. One HTML page, with no server and no dependencies, that takes each CVE through the decision points.</p></a>
-      <a class="proj" href="https://github.com/corifeo/VulnAnalyst"><span class="name">vulnanalyst</span><p>A skill that answers vulnerability questions from a local NVD library, combining CVSS, EPSS and KEV, and says when its data is partial.</p></a>
-      <a class="proj" href="https://github.com/corifeo/VulnState"><span class="name">vulnstate</span><p>Models each CVE as a disclosure state machine using NVD, EPSS and KEV data, so you can ask “was it a zero-day?” across a whole dataset.</p></a>
+      {% for p in site.data.projects limit:5 %}
+      <a class="proj" href="{{ p.url }}"><span class="name">{{ p.name }}</span><p>{{ p.desc }}</p></a>
+      {% endfor %}
     </div>
   </section>
 </div>

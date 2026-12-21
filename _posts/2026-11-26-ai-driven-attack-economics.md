@@ -2,6 +2,7 @@
 layout: post
 title: The economics of an AI-driven attack
 description: AI agents may make persistence cheaper for attackers while each campaign still consumes defenders' limited attention.
+tags: [ai-security]
 ---
 ARTEX is a penetration testing framework that uses AI agents to find and exploit vulnerabilities. Given a target and an objective, it can coordinate tools, interpret results and decide what to try next. Although developed for authorised security testing, it has found its way into the hands of attackers. The [FBI has reported](https://www.ic3.gov/CSA/2026/261113.pdf) its use against organisations across several sectors.
 

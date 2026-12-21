@@ -31,8 +31,8 @@
       <a class="home" href="/">francescomanzoni.com</a>
       <nav aria-label="Main">
         {% if site.posts.size > 0 %}<a class="ul{% if page.nav == 'writing' %} on{% endif %}" href="/writing/"{% if page.nav == 'writing' %} aria-current="page"{% endif %}>Writing</a>{% endif %}
-        <a class="ul" href="https://github.com/corifeo" rel="me">GitHub</a>
-        <a class="ul" href="https://www.linkedin.com/in/francescomanzoni/" rel="me">LinkedIn</a>
+        <a class="ul{% if page.nav == 'projects' %} on{% endif %}" href="/projects/"{% if page.nav == 'projects' %} aria-current="page"{% endif %}>Projects</a>
+        <a class="ul{% if page.nav == 'about' %} on{% endif %}" href="/about/"{% if page.nav == 'about' %} aria-current="page"{% endif %}>About</a>
       </nav>
     </header>
     <main id="main">

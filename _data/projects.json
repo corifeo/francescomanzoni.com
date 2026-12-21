@@ -1,0 +1,35 @@
+[
+  {
+    "name": "vulnflow",
+    "url": "https://github.com/corifeo/VulnFlow",
+    "topics": [
+      "vulnerability-data"
+    ],
+    "desc": "Pipelines for public vulnerability data: NVD, KEV, EPSS, CWE, CAPEC and Patch Tuesday in one dataset. Add your own transforms, then load it to Parquet or a warehouse."
+  },
+  {
+    "name": "vulntriage",
+    "url": "https://github.com/corifeo/VulnTriage",
+    "topics": [
+      "vulnerability-data"
+    ],
+    "desc": "An SSVC triage dashboard for vulnerability specialists. One HTML page, with no server and no dependencies, that takes each CVE through the decision points."
+  },
+  {
+    "name": "vulnanalyst",
+    "url": "https://github.com/corifeo/VulnAnalyst",
+    "topics": [
+      "vulnerability-data",
+      "ai-security"
+    ],
+    "desc": "A skill that answers vulnerability questions from a local NVD library, combining CVSS, EPSS and KEV, and says when its data is partial."
+  },
+  {
+    "name": "vulnstate",
+    "url": "https://github.com/corifeo/VulnState",
+    "topics": [
+      "vulnerability-data"
+    ],
+    "desc": "Models each CVE as a disclosure state machine using NVD, EPSS and KEV data, so you can ask “was it a zero-day?” across a whole dataset."
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "slug": "secure-by-design",
+    "tag": "SecureByDesign",
+    "line": "Security built into how software is designed, built and shipped"
+  },
+  {
+    "slug": "threat-modelling",
+    "tag": "ThreatModelling",
+    "line": "Threat modelling teams can run themselves"
+  },
+  {
+    "slug": "red-teaming",
+    "tag": "RedTeaming",
+    "line": "Red teaming that turns findings into fixes"
+  },
+  {
+    "slug": "ai-security",
+    "tag": "AISecurity",
+    "line": "Securing AI and LLM systems"
+  },
+  {
+    "slug": "vulnerability-data",
+    "tag": "VulnerabilityData",
+    "line": "Vulnerability management driven by data"
+  },
+  {
+    "slug": "security-risk",
+    "tag": "SecurityRisk",
+    "line": "Security risk in plain terms for boards"
+  },
+  {
+    "slug": "security-teams",
+    "tag": "SecurityTeams",
+    "line": "Hiring and mentoring security engineers"
+  }
+]
