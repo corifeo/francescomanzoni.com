@@ -24,7 +24,12 @@ P-256 is NIST's own curve, and Ed25519 came later from independent cryptographer
 - **Messaging**. The Signal protocol, which also runs under WhatsApp and Google Messages, uses the Curve25519 family to authenticate end-to-end encrypted chats.
 - **Code signing** and **software updates**, which use both.
 
-The hardware is where a one-year deadline is hardest, because much of it can't be changed.
+On the web the share can be measured. Bitsight [looked at 100 million certificates](https://www.bitsight.com/blog/is-nist-p-256-elliptic-curve-broken) issued in April and May 2026 and found a P-256 key in 43.05% of them, just ahead of 2048-bit RSA at 42.51%. P-384, the larger curve, was in 7.48% and 4096-bit RSA in 6.66%. That is more than four in ten new certificates on a curve with a year left.
+
+<figure>
+  <a href="/assets/nist-elliptic-curve-deprecation/certificates.png"><img src="/assets/nist-elliptic-curve-deprecation/certificates.png" alt="Bar chart of public key types across 100 million certificates issued in April and May 2026, from Bitsight. ECDSA P-256: 43.05%. RSA 2048-bit: 42.51%. ECDSA P-384: 7.48%. RSA 4096-bit: 6.66%. P-521: under 1%."></a>
+  <figcaption>Public key types in 100 million website certificates issued in April and May 2026. Data from Bitsight.</figcaption>
+</figure>
 
 ## Nobody agrees on what was found
 
@@ -39,6 +44,13 @@ An algorithm like P-256 doesn't come with a proof that it is secure or an absolu
 That's a long way from the algorithm no longer protecting anything. SHA-1, a hash function, was shown to be weaker than claimed in 2005, and it was 2017 before anyone demonstrated the attack in practice and shared a proof of concept on GitHub. RSA with 1024-bit keys was retired by NIST years ago, and as far as is publicly known no key of that size has been broken. Retiring both early was the right call, and nothing that still used them fell over the next morning.
 
 I think that's the most likely meaning of deprecated here. The curves no longer meet the level of security they were designed for, and NIST hasn't said by how much.
+
+The range that leaves open is wide. BN-254, another elliptic curve, lost a large part of its margin to a shortcut in 2016 and would still take millions of years to attack. SIKE, a candidate for NIST's post-quantum standards, was broken in 2022 in about an hour on one ordinary computer. P-256 and Ed25519 were already known to fall to a large enough quantum computer, in about a day by one published estimate, which is why the algorithms replacing them, such as ML-KEM, are built to resist both kinds of attack.
+
+<figure>
+  <a href="/assets/nist-elliptic-curve-deprecation/broken.png"><img src="/assets/nist-elliptic-curve-deprecation/broken.png" alt="Bars showing how long the best known attack takes on a classical computer by design, on a classical computer after a shortcut, and on a quantum computer. P-256 and Ed25519: 10.8 quadrillion years by design, the shortcut reported in December 2026 not made public, and about a day on a quantum computer nobody has built. BN-254, weakened in 2016: 10.8 quadrillion years by design, 40 million years after the shortcut, about a day quantum. SIKE, broken in 2022: as hard as AES-128 by design, about an hour on one ordinary computer after the shortcut. ML-KEM-768, the post-quantum standard: more than 2 to the power of 128 on both kinds of computer, with no known shortcut."></a>
+  <figcaption>How long the best known attack takes on each algorithm: on a classical computer as designed, on a classical computer after a shortcut was found, and on a quantum computer. Classical times assume a million machines each making a billion attempts a second.</figcaption>
+</figure>
 
 ## Secure enough, for long enough
 

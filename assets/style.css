@@ -258,6 +258,9 @@ article.post h1 { margin: 0 0 56px; font-size: clamp(44px, 7vw, 88px); font-weig
 .prose pre { padding: 20px 22px; border: 1.5px solid var(--ink); overflow-x: auto; font-size: 15px; line-height: 1.6; }
 .prose code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85em; }
 .prose pre code { font-size: inherit; }
+.prose figure { margin: 36px 0; }
+.prose figure img { display: block; }
+.prose figcaption { margin-top: 10px; font-size: 15px; line-height: 1.45; color: var(--soft); }
 .prose img { max-width: 100%; height: auto; }
 .post-nav {
   display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;
